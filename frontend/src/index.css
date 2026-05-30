@@ -1,0 +1,234 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+
+@theme {
+  /* ── Background: Biru HaensUp ── */
+  --color-bg-start: #9EC8E0;
+  --color-bg-end: #3D6B8A;
+
+  /* ── Accent: Emas/Kuning HaensUp ── */
+  --color-gradient-start: #FFD400;
+  --color-gradient-mid:   #FFCB00;
+  --color-gradient-end:   #FF8C00;
+
+  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+}
+
+/* ── Base ── */
+@layer base {
+  body {
+    background: linear-gradient(160deg, #9EC8E0 0%, #7DAACC 40%, #5E8099 75%, #3D6B8A 100%);
+    min-height: 100vh;
+    color: white;
+    font-family: var(--font-sans);
+  }
+}
+
+/* ── Components ── */
+@layer components {
+
+  /* Tombol utama — emas */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(90deg, #FFD400 0%, #FFCB00 50%, #FF8C00 100%);
+    color: #1a1a00;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    border: 3.5px solid #1a1a24;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 
+      inset 0 0 0 1.2px rgba(24, 24, 36, 0.8),
+      inset 3px 3px 0px rgba(255, 255, 255, 0.35),
+      inset -3px -3px 0px rgba(0, 0, 0, 0.3),
+      4px 4px 0px #1a1a24;
+  }
+  .btn-primary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 
+      inset 0 0 0 1.2px rgba(24, 24, 36, 0.8),
+      inset 3px 3px 0px rgba(255, 255, 255, 0.45),
+      inset -3px -3px 0px rgba(0, 0, 0, 0.35),
+      6px 6px 0px #1a1a24;
+  }
+  .btn-primary:active {
+    transform: translate(2px, 2px);
+    box-shadow: 
+      inset 0 0 0 1.2px rgba(24, 24, 36, 0.8),
+      inset 3px 3px 0px rgba(255, 255, 255, 0.15),
+      inset -3px -3px 0px rgba(0, 0, 0, 0.25),
+      2px 2px 0px #1a1a24;
+  }
+
+  /* Tombol sekunder — kaca putih */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    color: white;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    border: 3.5px solid #1a1a24;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 
+      inset 0 0 0 1.2px rgba(24, 24, 36, 0.8),
+      inset 3px 3px 0px rgba(255, 255, 255, 0.15),
+      inset -3px -3px 0px rgba(0, 0, 0, 0.35),
+      4px 4px 0px #1a1a24;
+  }
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translate(-2px, -2px);
+    box-shadow: 
+      inset 0 0 0 1.2px rgba(24, 24, 36, 0.8),
+      inset 3px 3px 0px rgba(255, 255, 255, 0.25),
+      inset -3px -3px 0px rgba(0, 0, 0, 0.4),
+      6px 6px 0px #1a1a24;
+  }
+  .btn-secondary:active {
+    transform: translate(2px, 2px);
+    box-shadow: 
+      inset 0 0 0 1.2px rgba(24, 24, 36, 0.8),
+      inset 3px 3px 0px rgba(255, 255, 255, 0.05),
+      inset -3px -3px 0px rgba(0, 0, 0, 0.25),
+      2px 2px 0px #1a1a24;
+  }
+
+  /* Card kaca — adaptasi biru */
+  .card-glass {
+    @apply backdrop-blur-xl rounded-2xl p-6 transition-all duration-300;
+    background: rgba(255, 255, 255, 0.12);
+    border: 3.5px solid #1a1a24;
+    box-shadow: 
+      inset 0 0 0 1.5px rgba(24, 24, 36, 0.8),
+      inset 4px 4px 0px rgba(255, 255, 255, 0.18),
+      inset -4px -4px 0px rgba(0, 0, 0, 0.35),
+      5px 5px 0px #1a1a24;
+  }
+
+  /* Card hover efek emas */
+  .card-glass-hover {
+    @apply hover:-translate-y-1.5 active:translate-y-1;
+  }
+  .card-glass-hover:hover {
+    border-color: #FFCB00;
+    box-shadow: 
+      inset 0 0 0 1.5px rgba(24, 24, 36, 0.8),
+      inset 4px 4px 0px rgba(255, 255, 255, 0.28),
+      inset -4px -4px 0px rgba(0, 0, 0, 0.4),
+      8px 8px 0px #FFCB00;
+  }
+
+  /* Input kaca */
+  .input-glass {
+    @apply w-full px-5 py-3 rounded-xl text-white transition-all duration-300;
+    background: rgba(255, 255, 255, 0.15);
+    border: 3.5px solid #1a1a24;
+    box-shadow: 
+      inset 0 0 0 1.2px rgba(24, 24, 36, 0.8),
+      inset 2px 2px 0px rgba(255, 255, 255, 0.1),
+      inset -2px -2px 0px rgba(0, 0, 0, 0.3),
+      4px 4px 0px #1a1a24;
+  }
+  .input-glass::placeholder { color: rgba(255, 255, 255, 0.55); }
+  .input-glass:focus {
+    outline: none;
+    border-color: #FFCB00;
+    box-shadow: 
+      inset 0 0 0 1.2px rgba(24, 24, 36, 0.8),
+      inset 2px 2px 0px rgba(255, 255, 255, 0.2),
+      inset -2px -2px 0px rgba(0, 0, 0, 0.4),
+      6px 6px 0px #FFCB00;
+    transform: translate(-2px, -2px);
+  }
+
+  /* Comic Keycap Item */
+  .keycap-item {
+    @apply relative cursor-pointer rounded-xl p-4 transition-all duration-200 overflow-hidden;
+    background: rgba(15, 23, 42, 0.55);
+    border: 3.5px solid #1a1a24;
+    box-shadow: 
+      inset 0 0 0 1.2px rgba(24, 24, 36, 0.8),
+      inset 3px 3px 0px rgba(255, 255, 255, 0.1),
+      inset -3px -3px 0px rgba(0, 0, 0, 0.3),
+      4px 4px 0px #1a1a24;
+  }
+  .keycap-item:hover {
+    transform: translate(-2px, -2px);
+    border-color: #1a1a24;
+    box-shadow: 
+      inset 0 0 0 1.2px rgba(24, 24, 36, 0.8),
+      inset 3px 3px 0px rgba(255, 255, 255, 0.2),
+      inset -3px -3px 0px rgba(0, 0, 0, 0.35),
+      6px 6px 0px #1a1a24;
+  }
+  .keycap-item-selected {
+    @apply relative cursor-pointer rounded-xl p-4 transition-all duration-200 overflow-hidden;
+    background: rgba(255, 212, 0, 0.15);
+    border: 3.5px solid #FFCB00;
+    transform: translate(-2px, -2px);
+    box-shadow: 
+      inset 0 0 0 1.2px rgba(24, 24, 36, 0.8),
+      inset 3px 3px 0px rgba(255, 255, 255, 0.25),
+      inset -3px -3px 0px rgba(0, 0, 0, 0.25),
+      6px 6px 0px #FFCB00;
+  }
+  .keycap-item-selected:hover {
+    box-shadow: 
+      inset 0 0 0 1.2px rgba(24, 24, 36, 0.8),
+      inset 3px 3px 0px rgba(255, 255, 255, 0.3),
+      inset -3px -3px 0px rgba(0, 0, 0, 0.3),
+      8px 8px 0px #FFCB00;
+    transform: translate(-3px, -3px);
+  }
+  .keycap-item:active, .keycap-item-selected:active {
+    transform: translate(2px, 2px);
+    box-shadow: 
+      inset 0 0 0 1.2px rgba(24, 24, 36, 0.8),
+      inset 3px 3px 0px rgba(255, 255, 255, 0.05),
+      inset -3px -3px 0px rgba(0, 0, 0, 0.2),
+      2px 2px 0px rgba(24, 24, 36, 0.8);
+  }
+
+  /* Badge status */
+  .badge-success {
+    @apply bg-emerald-500/20 text-emerald-200 border border-emerald-400/30
+           px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  .badge-warning {
+    @apply bg-amber-500/20 text-amber-200 border border-amber-400/30
+           px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  .badge-danger {
+    @apply bg-rose-500/20 text-rose-200 border border-rose-400/30
+           px-3 py-1 rounded-full text-xs font-semibold;
+  }
+}
+
+/* ── Animasi ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+@keyframes pulse-glow {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 203, 0, 0.6)); }
+  50%       { filter: drop-shadow(0 0 20px rgba(255, 203, 0, 0.9)); }
+}
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+@keyframes star-spin {
+  from { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(180deg) scale(1.1); }
+  to   { transform: rotate(360deg) scale(1); }
+}
+.animate-star { animation: star-spin 6s linear infinite; }
